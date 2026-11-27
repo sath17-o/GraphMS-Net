@@ -1,16 +1,12 @@
 # GraphMS-Net
 
-**Graph-aware multimodal 3-D MRI research pipeline for multiple-sclerosis lesion segmentation, lesion characterization, and downstream MRI-derived EDSS/risk modeling**
+GraphMS-Net segments multiple sclerosis lesions from FLAIR, T1 and T2 MRI using a hybrid convolutional and graph neural network. The pipeline also derives lesion features for downstream disability-score and risk modeling.
 
-[![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/sath17-o/GraphMS-Net/blob/main/notebooks/GraphMS_Evaluator_Colab.ipynb)
-[![Verify GraphMS research package](https://github.com/sath17-o/GraphMS-Net/actions/workflows/verify.yml/badge.svg)](https://github.com/sath17-o/GraphMS-Net/actions/workflows/verify.yml)
+Five-fold development cross-validation on **93 scans from 53 patients** yielded a mean Dice score of **0.748**. A separate single-case CUDA replay reproduced the stored segmentation voxel for voxel. Independent external validation remains pending.
 
-GraphMS-Net provides the finalized **GraphMS v3.5.1 Hybrid** research system as a reproducible inference and evaluation repository. The repository preserves the selected scientific pipeline, implementation identities, downstream models, evaluation artifacts, and provenance checks. Repository packaging does **not** retrain, re-select, or alter the finalized scientific result.
+[Run the worked example in Colab](https://colab.research.google.com/github/sath17-o/GraphMS-Net/blob/main/notebooks/GraphMS_Evaluator_Colab.ipynb) · [Evaluation protocol](docs/EVALUATOR_RUN.md) · [Architecture](ARCHITECTURE_AND_REPRODUCIBILITY.md)
 
-The primary research claim remains **development five-fold cross-validation**. This repository does not present the reported performance as independent external validation or as evidence of clinical deployment readiness.
-
-
-## Research results at a glance
+## Development evaluation
 
 | Research item | Frozen result |
 |---|---:|
@@ -35,10 +31,6 @@ The primary research claim remains **development five-fold cross-validation**. T
 The Colab notebook expands this summary into the complete Stage13 and Stage16 metric record, per-fold and per-case segmentation results, methodological verification evidence, and a ground-truth-free patient-level reproducibility run.
 
 ## Reproducibility notebook
-
-The recommended entry point is the Colab reproducibility notebook:
-
-[**Open GraphMS-Net Reproducibility Notebook in Google Colab**](https://colab.research.google.com/github/sath17-o/GraphMS-Net/blob/main/notebooks/GraphMS_Evaluator_Colab.ipynb)
 
 Notebook source: [`notebooks/GraphMS_Evaluator_Colab.ipynb`](notebooks/GraphMS_Evaluator_Colab.ipynb)
 
