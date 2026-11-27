@@ -8,27 +8,26 @@ Five-fold development cross-validation on **93 scans from 53 patients** yielded 
 
 ## Development evaluation
 
-| Research item | Frozen result |
-|---|---:|
-| Final segmentation system | **GraphMS v3.5.1 Hybrid** |
-| Development cohort | **93 MRI scans / 53 patients** |
-| Validation design | **5-fold development cross-validation** |
-| DSC | **0.748049553870 ± 0.031999993653** |
-| IoU / Jaccard | **0.610534701872 ± 0.036904187531** |
-| Sensitivity | **0.745722782031 ± 0.061037864849** |
-| Specificity | **0.999688903970 ± 0.000205231021** |
-| HD95 | **8.643581867636 ± 2.269264959846 mm** |
-| Segmentation precision | **0.777737 ± 0.039188** |
-| Lesion F1 — any overlap | **0.744368 ± 0.029950** |
-| Lesion F1 — IoU ≥ 0.10 | **0.730296 ± 0.033212** |
-| Stage13 fixed-OOF ROC-AUC | **0.747453703704** |
-| Stage13 fixed-OOF RMSE | **1.671117674945** |
-| Stage12–16 verification checks | **20/20, 33/33, 28/28, 26/26, 36/36 PASS** |
-| CUDA reproducibility replay | **PASS — 0 mismatched voxels** |
-| Public-release reproducibility execution | **PASS** |
-| Claim scope | **development five-fold CV; not external clinical validation** |
+GraphMS v3.5.1 Hybrid. Values are means and standard deviations across five development folds.
 
-The Colab notebook expands this summary into the complete Stage13 and Stage16 metric record, per-fold and per-case segmentation results, methodological verification evidence, and a ground-truth-free patient-level reproducibility run.
+| Segmentation metric | Mean ± SD |
+| --- | ---: |
+| Dice | 0.748 ± 0.032 |
+| Intersection over union | 0.611 ± 0.037 |
+| Sensitivity | 0.746 ± 0.061 |
+| Specificity | 0.99969 ± 0.00021 |
+| 95th-percentile Hausdorff distance | 8.64 ± 2.27 mm |
+| Precision | 0.778 ± 0.039 |
+| Lesion F1, any overlap | 0.744 ± 0.030 |
+| Lesion F1, IoU ≥ 0.10 | 0.730 ± 0.033 |
+
+The downstream Stage13 out-of-fold classification and regression evaluations yielded ROC-AUC 0.7475 and RMSE 1.6711, respectively. The evaluation notebook includes per-fold and per-scan results.
+
+To reproduce the aggregate from the stored evaluation records:
+
+```bash
+python scripts/run_pipeline.py --mode evaluation-replay
+```
 
 ## Reproducibility notebook
 
@@ -132,29 +131,6 @@ A successful execution generates:
 | `patient_report.html` | consolidated patient-level research report |
 | `provenance.json` | input, asset, execution, and output provenance |
 | `COMPLETE.json` | explicit successful-run completion record |
-
-## Development evaluation result
-
-The frozen Stage16 five-fold aggregate is:
-
-| Metric | Mean ± SD |
-|---|---:|
-| DSC | **0.748049553870 ± 0.031999993653** |
-| IoU | **0.610534701872 ± 0.036904187531** |
-| Sensitivity | **0.745722782031 ± 0.061037864849** |
-| Specificity | **0.999688903970 ± 0.000205231021** |
-| HD95 | **8.643581867636 ± 2.269264959846 mm** |
-| Segmentation precision | **0.777737 ± 0.039188** |
-| Lesion F1 — any overlap | **0.744368 ± 0.029950** |
-| Lesion F1 — IoU ≥ 0.10 | **0.730296 ± 0.033212** |
-
-These values are reproduced from the frozen **93-case development five-fold evaluation table**. They are not presented as independent external-test performance.
-
-The aggregate can be replayed locally with:
-
-```bash
-python scripts/run_pipeline.py --mode evaluation-replay
-```
 
 ## Reproducibility and verification evidence
 
