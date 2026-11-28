@@ -33,7 +33,9 @@ python scripts/run_pipeline.py --mode evaluation-replay
 
 Notebook source: [`notebooks/GraphMS_Evaluator_Colab.ipynb`](notebooks/GraphMS_Evaluator_Colab.ipynb)
 
-The default notebook execution is **zero-upload**. It reconstructs the attributed `MSLesSeg_P10_T1` FLAIR/T1/T2 demonstration triplet bundled with the repository, verifies the three inputs by SHA-256, verifies the frozen research package, and presents the complete committed quantitative research record before patient-level inference. This includes Stage16 aggregate, per-fold, and all 93 case-level segmentation metrics; the complete Stage13 classification and regression metric sets; Stage11 post-processing recipes; Stage12 integrity; Stage14 task status; Stage15 training provenance; Stage12–16 verification counts; and implementation-reproducibility evidence. It then resolves the appropriate development fold, downloads and verifies the corresponding frozen neural assets from the public `assets-v1` GitHub Release, executes the complete patient-level pipeline, displays the segmentation and downstream outputs, verifies provenance, and packages the generated results.
+The notebook runs with the bundled `MSLesSeg_P10_T1` case. It verifies the FLAIR, T1 and T2 inputs, displays the stored cohort results, and downloads the matching development-fold weights from the `assets-v1` release. It then segments the case and exports the predictions and verification records.
+
+The research package also includes the individual scan and fold metrics, downstream classification and regression results, post-processing settings, and training records.
 
 For an independent MRI case, set `USE_BUNDLED_DEMO = False` in the notebook and provide a co-registered FLAIR/T1/T2 NIfTI triplet. Cases outside the frozen development registry require an explicitly selected fold because no new-patient five-fold ensemble rule was validated.
 
